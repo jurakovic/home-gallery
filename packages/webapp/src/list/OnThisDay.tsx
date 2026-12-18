@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useLayoutEffect } from "react";
 import { useSearchParams } from 'react-router-dom'
+import { useHotkeys } from 'react-hotkeys-hook'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import * as icons from '@fortawesome/free-solid-svg-icons'
 
@@ -153,6 +154,15 @@ export const OnThisDayView = () => {
     }
     setDay(addDays(monthDay, direction == 'left' ? 1 : -1))
   })
+
+  // the arrow keys step like the swipe and the buttons. The hook ignores key
+  // presses in form fields, so that the caret of the search input still moves
+  useHotkeys('left', () => setDay(addDays(monthDay, -1)), [monthDay.month, monthDay.day])
+  useHotkeys('right', () => {
+    if (!isToday) {
+      setDay(addDays(monthDay, 1))
+    }
+  }, [monthDay.month, monthDay.day, isToday])
 
   return (
     <>
